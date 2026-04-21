@@ -1,0 +1,388 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-04-21",
+    "jurisdiction": "India",
+    "applicableAssessmentYears": ["2024-25", "2025-26"],
+    "defaultFinancialYear": "2024-25",
+    "legalDisclaimer": "This system is advisory only and not a replacement for a Chartered Accountant or legal opinion. Consult a tax professional before making decisions.",
+    "sourceBaseUrl": "https://incometaxindia.gov.in"
+  },
+  "taxSlabRules": [
+    {
+      "reference": {
+        "ruleId": "SLAB-OLD-001",
+        "ruleName": "Old Regime Tax Slabs - General (Below 60)",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "General Slabs",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Standard slabs without 115BAC opt-in"
+      },
+      "regime": "OLD",
+      "ageCategory": "BELOW_60",
+      "basicExemptionLimit": "250000",
+      "slabs": [
+        {"minIncome": 0, "maxIncome": 250000, "rate": "0.00", "label": "Nil"},
+        {"minIncome": 250001, "maxIncome": 500000, "rate": "0.05", "label": "5%"},
+        {"minIncome": 500001, "maxIncome": 1000000, "rate": "0.20", "label": "20%"},
+        {"minIncome": 1000001, "maxIncome": null, "rate": "0.30", "label": "30%"}
+      ]
+    },
+    {
+      "reference": {
+        "ruleId": "SLAB-OLD-001-SENIOR",
+        "ruleName": "Old Regime Tax Slabs - Senior Citizen (60-80)",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "Senior Citizen Slabs",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Higher basic exemption for senior citizens"
+      },
+      "regime": "OLD",
+      "ageCategory": "SENIOR_60_80",
+      "basicExemptionLimit": "300000",
+      "slabs": [
+        {"minIncome": 0, "maxIncome": 300000, "rate": "0.00", "label": "Nil"},
+        {"minIncome": 300001, "maxIncome": 500000, "rate": "0.05", "label": "5%"},
+        {"minIncome": 500001, "maxIncome": 1000000, "rate": "0.20", "label": "20%"},
+        {"minIncome": 1000001, "maxIncome": null, "rate": "0.30", "label": "30%"}
+      ]
+    },
+    {
+      "reference": {
+        "ruleId": "SLAB-OLD-001-SUPER-SENIOR",
+        "ruleName": "Old Regime Tax Slabs - Super Senior (80+)",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "Super Senior Slabs",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Highest basic exemption for super senior citizens"
+      },
+      "regime": "OLD",
+      "ageCategory": "SUPER_SENIOR_ABOVE_80",
+      "basicExemptionLimit": "500000",
+      "slabs": [
+        {"minIncome": 0, "maxIncome": 500000, "rate": "0.00", "label": "Nil"},
+        {"minIncome": 500001, "maxIncome": 1000000, "rate": "0.20", "label": "20%"},
+        {"minIncome": 1000001, "maxIncome": null, "rate": "0.30", "label": "30%"}
+      ]
+    },
+    {
+      "reference": {
+        "ruleId": "SLAB-NEW-001",
+        "ruleName": "New Regime Tax Slabs - Section 115BAC (AY 2024-25)",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "115BAC (Finance Act 2023)",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Default regime for FY 2023-24 unless opted out"
+      },
+      "regime": "NEW",
+      "ageCategory": "BELOW_60",
+      "basicExemptionLimit": "300000",
+      "slabs": [
+        {"minIncome": 0, "maxIncome": 300000, "rate": "0.00", "label": "Nil"},
+        {"minIncome": 300001, "maxIncome": 600000, "rate": "0.05", "label": "5%"},
+        {"minIncome": 600001, "maxIncome": 900000, "rate": "0.10", "label": "10%"},
+        {"minIncome": 900001, "maxIncome": 1200000, "rate": "0.15", "label": "15%"},
+        {"minIncome": 1200001, "maxIncome": 1500000, "rate": "0.20", "label": "20%"},
+        {"minIncome": 1500001, "maxIncome": null, "rate": "0.30", "label": "30%"}
+      ]
+    },
+    {
+      "reference": {
+        "ruleId": "SLAB-NEW-002",
+        "ruleName": "New Regime Tax Slabs - Section 115BAC (AY 2025-26)",
+        "assessmentYear": "2025-26",
+        "financialYear": "2024-25",
+        "sourceType": "ACT",
+        "sourceSection": "115BAC (Finance Act 2024)",
+        "sourceUrl": "https://www.indiabudget.gov.in/budget2024-25/finance_bill_2024/index.php",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Updated slabs from Finance Act 2024"
+      },
+      "regime": "NEW",
+      "ageCategory": "BELOW_60",
+      "basicExemptionLimit": "300000",
+      "slabs": [
+        {"minIncome": 0, "maxIncome": 300000, "rate": "0.00", "label": "Nil"},
+        {"minIncome": 300001, "maxIncome": 700000, "rate": "0.05", "label": "5%"},
+        {"minIncome": 700001, "maxIncome": 1000000, "rate": "0.10", "label": "10%"},
+        {"minIncome": 1000001, "maxIncome": 1200000, "rate": "0.15", "label": "15%"},
+        {"minIncome": 1200001, "maxIncome": 1500000, "rate": "0.20", "label": "20%"},
+        {"minIncome": 1500001, "maxIncome": null, "rate": "0.30", "label": "30%"}
+      ]
+    }
+  ],
+  "rebateRules": [
+    {
+      "reference": {
+        "ruleId": "REBATE-87A-001",
+        "ruleName": "Section 87A Rebate - Old Regime",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "87A",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Rebate limited to tax payable on income up to 5 lakh"
+      },
+      "regime": "OLD",
+      "maxRebateAmount": "12500",
+      "incomeThreshold": "500000",
+      "applicableSections": ["87A"]
+    },
+    {
+      "reference": {
+        "ruleId": "REBATE-87A-002",
+        "ruleName": "Section 87A Rebate - New Regime (AY 2024-25)",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "87A (Finance Act 2023)",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Higher rebate for new regime, applies only if income <= 7 lakh"
+      },
+      "regime": "NEW",
+      "maxRebateAmount": "25000",
+      "incomeThreshold": "700000",
+      "applicableSections": ["87A"]
+    },
+    {
+      "reference": {
+        "ruleId": "REBATE-87A-003",
+        "ruleName": "Section 87A Rebate - New Regime (AY 2025-26)",
+        "assessmentYear": "2025-26",
+        "financialYear": "2024-25",
+        "sourceType": "ACT",
+        "sourceSection": "87A (Finance Act 2024)",
+        "sourceUrl": "https://www.indiabudget.gov.in/budget2024-25/finance_bill_2024/index.php",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Continues from AY 2024-25, threshold remains 7 lakh"
+      },
+      "regime": "NEW",
+      "maxRebateAmount": "25000",
+      "incomeThreshold": "700000",
+      "applicableSections": ["87A"]
+    }
+  ],
+  "surchargeRules": [
+    {
+      "reference": {
+        "ruleId": "SURCHARGE-001",
+        "ruleName": "Surcharge for Individuals",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "Finance Acts - Surcharge Provisions",
+        "sourceUrl": "https://incometaxindia.gov.in/finance-acts",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Surcharge calculated on tax amount after rebate, before cess"
+      },
+      "taxpayerCategory": "INDIVIDUAL",
+      "slabs": [
+        {"minIncome": 0, "maxIncome": 5000000, "rate": "0.00"},
+        {"minIncome": 5000001, "maxIncome": 10000000, "rate": "0.10"},
+        {"minIncome": 10000001, "maxIncome": 20000000, "rate": "0.15"},
+        {"minIncome": 20000001, "maxIncome": 50000000, "rate": "0.25"},
+        {"minIncome": 50000001, "maxIncome": null, "rate": "0.37"}
+      ]
+    },
+    {
+      "reference": {
+        "ruleId": "SURCHARGE-001-AY2526",
+        "ruleName": "Surcharge for Individuals (AY 2025-26)",
+        "assessmentYear": "2025-26",
+        "financialYear": "2024-25",
+        "sourceType": "ACT",
+        "sourceSection": "Finance Acts - Surcharge Provisions",
+        "sourceUrl": "https://incometaxindia.gov.in/finance-acts",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Same surcharge structure continues"
+      },
+      "taxpayerCategory": "INDIVIDUAL",
+      "slabs": [
+        {"minIncome": 0, "maxIncome": 5000000, "rate": "0.00"},
+        {"minIncome": 5000001, "maxIncome": 10000000, "rate": "0.10"},
+        {"minIncome": 10000001, "maxIncome": 20000000, "rate": "0.15"},
+        {"minIncome": 20000001, "maxIncome": 50000000, "rate": "0.25"},
+        {"minIncome": 50000001, "maxIncome": null, "rate": "0.37"}
+      ]
+    }
+  ],
+  "marginalReliefRules": [
+    {
+      "reference": {
+        "ruleId": "MARGINAL-RELIEF-001",
+        "ruleName": "Marginal Relief for Surcharge",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "Surcharge Provisions - Marginal Relief",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Applied at each surcharge threshold (50L, 1Cr, 2Cr, 5Cr)"
+      },
+      "enabled": true,
+      "thresholds": [5000000, 10000000, 20000000, 50000000],
+      "reliefCalculationFormula": "Tax with surcharge - (Tax at threshold + Income above threshold)"
+    },
+    {
+      "reference": {
+        "ruleId": "MARGINAL-RELIEF-001-AY2526",
+        "ruleName": "Marginal Relief for Surcharge (AY 2025-26)",
+        "assessmentYear": "2025-26",
+        "financialYear": "2024-25",
+        "sourceType": "ACT",
+        "sourceSection": "Surcharge Provisions - Marginal Relief",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Same relief structure continues"
+      },
+      "enabled": true,
+      "thresholds": [5000000, 10000000, 20000000, 50000000],
+      "reliefCalculationFormula": "Tax with surcharge - (Tax at threshold + Income above threshold)"
+    }
+  ],
+  "cessRules": [
+    {
+      "reference": {
+        "ruleId": "CESS-001",
+        "ruleName": "Health and Education Cess",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "Finance Acts - Health and Education Cess",
+        "sourceUrl": "https://incometaxindia.gov.in/finance-acts",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Applied after surcharge, on total tax payable"
+      },
+      "cessType": "HEALTH_EDUCATION",
+      "rate": "0.04",
+      "appliesTo": "Tax after rebate + Surcharge"
+    },
+    {
+      "reference": {
+        "ruleId": "CESS-001-AY2526",
+        "ruleName": "Health and Education Cess (AY 2025-26)",
+        "assessmentYear": "2025-26",
+        "financialYear": "2024-25",
+        "sourceType": "ACT",
+        "sourceSection": "Finance Acts - Health and Education Cess",
+        "sourceUrl": "https://incometaxindia.gov.in/finance-acts",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Same cess rate continues"
+      },
+      "cessType": "HEALTH_EDUCATION",
+      "rate": "0.04",
+      "appliesTo": "Tax after rebate + Surcharge"
+    }
+  ],
+  "deductionRules": [
+    {
+      "reference": {
+        "ruleId": "DEDUCTION-80C-001",
+        "ruleName": "Section 80C / 80CCE Maximum Limit",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "80C, 80CCE",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Combined limit for 80C, 80CCC, 80CCD(1). Only applicable in Old Regime."
+      },
+      "section": "80C",
+      "applicableRegimes": ["OLD"],
+      "maxLimit": "150000",
+      "requiresProof": true,
+      "eligibilityConditions": ["Investment in specified instruments", "Principal repayment of housing loan", "Tuition fees for children"],
+      "proofTypesAccepted": ["Investment receipts", "Bank statements", "Loan statements"],
+      "dependentOnSections": ["80CCC", "80CCD(1)"]
+    },
+    {
+      "reference": {
+        "ruleId": "DEDUCTION-80CCD-001",
+        "ruleName": "Section 80CCD(1B) - Additional NPS Deduction",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "80CCD(1B)",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Available in both Old and New Regime, over and above 80CCE limit"
+      },
+      "section": "80CCD(1B)",
+      "applicableRegimes": ["OLD", "NEW"],
+      "maxLimit": "50000",
+      "requiresProof": true,
+      "eligibilityConditions": ["Contribution to NPS Tier 1 account by employee"],
+      "proofTypesAccepted": ["NPS account statement", "PRAN card"]
+    },
+    {
+      "reference": {
+        "ruleId": "DEDUCTION-80D-001",
+        "ruleName": "Section 80D - Health Insurance Premium",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "80D",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Maximum total (self + parents) 1,00,000 if both senior citizens. Only in Old Regime."
+      },
+      "section": "80D",
+      "applicableRegimes": ["OLD"],
+      "maxLimit": "100000",
+      "requiresProof": true,
+      "eligibilityConditions": ["Health insurance premium paid", "Preventive health checkup up to 5,000 within overall limit"],
+      "proofTypesAccepted": ["Insurance premium receipts", "Medical insurance policy"]
+    },
+    {
+      "reference": {
+        "ruleId": "STD-DED-SALARIED-001",
+        "ruleName": "Standard Deduction for Salaried Individuals",
+        "assessmentYear": "2024-25",
+        "financialYear": "2023-24",
+        "sourceType": "ACT",
+        "sourceSection": "16(ia)",
+        "sourceUrl": "https://incometaxindia.gov.in/income-tax-act",
+        "lastVerifiedDate": "2026-04-21",
+        "confidenceLevel": "HIGH",
+        "notes": "Available in both Old and New Regime from AY 2024-25. Replaces transport and medical allowances."
+      },
+      "section": "16(ia)",
+      "applicableRegimes": ["OLD", "NEW"],
+      "maxLimit": "50000",
+      "requiresProof": false,
+      "eligibilityConditions": ["Salaried income or pension income"],
+      "proofTypesAccepted": []
+    }
+  ]
+}
