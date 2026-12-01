@@ -29,7 +29,7 @@
 | Phase | Ship | Why it makes money |
 |---|---|---|
 | **0: done (this repo)** | Expo app with onboarding, envelopes (everyday / bills / savings), payday "stuff" flow, spend/refund log, per-envelope history, rollover, paywall UI, local storage | A demoable core loop |
-| **1: store-ready (2–3 wks)** | RevenueCat subscriptions (`docs/BACKLOG.md`), payday reminders (local notifications), home-screen **widget** showing an envelope balance, move money between envelopes, CSV/iCloud export, App Store and Play screenshots | Revenue and retention basics. Widgets are the #1 "cute app" retention lever. |
+| **1: store-ready (2–3 wks)** | RevenueCat subscriptions (issue #1), payday reminders (local notifications), home-screen **widget** showing an envelope balance, move money between envelopes, CSV/iCloud export, App Store and Play screenshots | Revenue and retention basics. Widgets are the #1 "cute app" retention lever. |
 | **2: growth loops (4–6 wks)** | **Monthly Wrapped** share cards, savings-goal jars, **shared budgets** (needs backend), themes and Penny outfits, streaks for logging | Every share is a free ad, and shared budgets double installs per signup |
 | **3: retention and expansion** | Paycheck-based budgeting (weekly/biweekly), debt snowball envelopes, Apple Watch quick-log, localisation (UK/CA/AU first), optional Penny sticker pack | International ASO and reduced churn |
 

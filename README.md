@@ -16,7 +16,7 @@
 | `docs/STRATEGY.md` | Market research, positioning, pricing, ASO/SEO, marketing playbook, roadmap |
 | `docs/PERFORMANCE.md` | Performance metrics and hillclimb log |
 | `docs/adr/` | Architecture decision records (we don't write code comments) |
-| `docs/BACKLOG.md` | Issues waiting to be filed |
+| `docs/BACKLOG.md` | Fallback for issues that could not be filed |
 
 ## Run it
 ```bash
@@ -35,5 +35,5 @@ Store builds: `npx eas-cli@latest build -p all` (see `app/AGENTS.md`).
 - **Payday "stuff time"**: fill every envelope at once, and leftovers roll over
 - Log spends and refunds in two taps, with per-envelope history
 - Penny's mood reacts to your budget
-- Cheeky+ paywall UI (purchases not wired yet, see `docs/BACKLOG.md`)
+- Cheeky+ paywall UI (purchases not wired yet, see issue #1)
 - Local-first: no account, no bank login
