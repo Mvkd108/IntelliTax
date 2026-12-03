@@ -8,6 +8,7 @@ import { FREE_ENVELOPE_LIMIT, useStore } from '../store';
 import { colors } from '../theme';
 
 const PERKS = [
+  ['⚡️', 'auto-log UPI payments', 'penny files GPay & PhonePe spends for you (android)'],
   ['♾️', 'unlimited envelopes', `free plan includes ${FREE_ENVELOPE_LIMIT}`],
   ['👯', 'budget with your bestie', 'share envelopes with a partner or roomie'],
   ['🎯', 'savings goals', 'watch penny fill a jar for your trip'],

@@ -29,6 +29,7 @@
 | Phase | Ship | Why it makes money |
 |---|---|---|
 | **0: done (this repo)** | Expo app with onboarding, envelopes (everyday / bills / savings), payday "stuff" flow, spend/refund log, per-envelope history, rollover, paywall UI, local storage | A demoable core loop |
+| **0.2: done** | **UPI auto-log (Android, Cheeky+)**: reads GPay/PhonePe/Paytm/bank payment notifications on-device, de-duplicates them, learns merchant→envelope and auto-files, plus an inbox for unsure ones, Penny spending insights, and ₹/$ currency (ADR 0005) | The headline Plus feature for India. "Pay with GPay, Penny files it" is the hook for ads and the store listing. |
 | **1: store-ready (2–3 wks)** | RevenueCat subscriptions (issue #1), payday reminders (local notifications), home-screen **widget** showing an envelope balance, move money between envelopes, CSV/iCloud export, App Store and Play screenshots | Revenue and retention basics. Widgets are the #1 "cute app" retention lever. |
 | **2: growth loops (4–6 wks)** | **Monthly Wrapped** share cards, savings-goal jars, **shared budgets** (needs backend), themes and Penny outfits, streaks for logging | Every share is a free ad, and shared budgets double installs per signup |
 | **3: retention and expansion** | Paycheck-based budgeting (weekly/biweekly), debt snowball envelopes, Apple Watch quick-log, localisation (UK/CA/AU first), optional Penny sticker pack | International ASO and reduced churn |
@@ -144,3 +145,28 @@ Tools: PostHog (privacy-friendly, self-host option), RevenueCat charts, App Stor
 - [Canstar: TikTok money trends](https://www.canstar.com.au/budgeting/tiktok-money-trends/) · [Tom's Guide: cash stuffing explained](https://www.tomsguide.com/news/what-is-cash-stuffing-tiktoks-budgeting-trend-explained)
 - [Goodbudget pricing 2026](https://getfinny.app/blog/goodbudget-pricing-2026) · [YNAB vs Goodbudget pricing](https://www.costbench.com/compare/goodbudget-vs-ynab/) · [YNAB alternatives 2026](https://www.fincomparelab.com/best-tools/best-ynab-alternatives/)
 - [AppTweak ASO guide 2026](https://www.apptweak.com/en/aso-blog/beginners-guide-to-app-store-optimization) · [Appradar product page basics](https://appradar.com/app-store-product-page) · [ASO for indie developers](https://studio.adalo.com/blog/aso-for-indie-developers)
+
+---
+
+## Addendum (Dec 2026): India and UPI auto-log
+
+**Why it matters:** UPI is how India pays for almost everything, so manual logging is the biggest drop-off risk there. "Pay with GPay, Penny files it" removes it.
+
+**How we do it legally without a licence** (details in `docs/adr/0005-on-device-upi-autolog.md`):
+
+| Route | Licence? | Status |
+|---|---|---|
+| Read UPI/bank app **notifications** on-device (Android) | No. Needs Play prominent disclosure, consent, a permissions declaration and DPDP-compliant privacy policy | **Built** (Cheeky+) |
+| Read bank **SMS** | Play allows only default SMS apps | Not doing |
+| UPI app APIs (GPay/PhonePe) | Not offered to third parties (NPCI) | Not possible |
+| **RBI Account Aggregator** | Must be a regulated FIU, plus Sahamati certification and per-fetch fees | Later, once revenue justifies it. Also unlocks iOS. |
+
+**India pricing to test:** ₹99/mo, ₹699/yr (7-day trial), ₹1,499 lifetime. Check local competitor prices before launch.
+
+**India ASO additions:** "UPI expense tracker", "GPay expense tracker", "PhonePe spend tracker", "kharcha", "hisaab". Use them in the Play title and short description, and in localized en-IN / hi-IN listings.
+
+### Sources
+- [NPCI UPI API guideline OC-95](https://www.npci.org.in/PDF/npci/upi/circular/2020/OC95-GuidelineonUsageofUPIAPIs.pdf) · [Google Pay UPI Callback API](https://developers.google.com/pay/india/api/psp/callback/overview)
+- [Setu: AA licences](https://docs.setu.co/data/account-aggregator/licenses-and-go-live/licenses) · [Setu: FIU go-live](https://docs.setu.co/data/account-aggregator/licenses-and-go-live/go-live)
+- [Play SMS & Call Log policy](https://support.google.com/googleplay/android-developer/answer/10208820?hl=en) · [Play prominent disclosure guidance](https://support.google.com/googleplay/android-developer/answer/11150561?hl=en)
+- [Android NotificationListenerService](https://developer.android.com/reference/android/service/notification/NotificationListenerService) · [Android 15 sensitive notifications](https://www.androidauthority.com/android-15-sensitive-notifications-3416414)

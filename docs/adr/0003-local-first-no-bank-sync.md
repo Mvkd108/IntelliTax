@@ -1,6 +1,6 @@
 # 0003: Local-first storage, no bank sync at launch
 
-**Status:** Accepted
+**Status:** Accepted. Amended by [0005](0005-on-device-upi-autolog.md) (on-device UPI auto-log on Android).
 
 ## Context
 Envelope budgeting works *because* logging is manual and intentional. Bank aggregation (Plaid etc.) costs per user, adds compliance and security scope, and is the #1 support burden for budget apps. Privacy ("never asks for your bank password") is also a selling point for our audience.

@@ -17,7 +17,7 @@ Before writing code, changing config, or giving advice:
 
 ## 3. Before you say "done"
 ```bash
-cd app && npm run lint && npx tsc --noEmit
+cd app && npm run lint && npx tsc --noEmit && npm test
 ```
 
 See `app/AGENTS.md` for Expo-specific rules (Expo Router in `app/src/app/`, `npx expo install`, EAS builds).

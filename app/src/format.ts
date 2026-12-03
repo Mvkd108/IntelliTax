@@ -1,6 +1,31 @@
+export type Currency = 'USD' | 'INR';
+
+const LOCALE_FOR: Record<Currency, string> = { USD: 'en-US', INR: 'en-IN' };
+
+let activeCurrency: Currency = 'USD';
+
+export function setCurrency(currency: Currency) {
+  activeCurrency = currency;
+}
+
+export function currencySymbol(currency: Currency = activeCurrency): string {
+  return currency === 'INR' ? '₹' : '$';
+}
+
+export function deviceCurrency(): Currency {
+  const locale = Intl.DateTimeFormat().resolvedOptions().locale ?? '';
+  return /-IN\b/i.test(locale) ? 'INR' : 'USD';
+}
+
 export function money(cents: number, opts: { sign?: boolean } = {}): string {
   const abs = Math.abs(cents) / 100;
-  const s = abs.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const wholeRupees = activeCurrency === 'INR' && cents % 100 === 0;
+  const s = abs.toLocaleString(LOCALE_FOR[activeCurrency], {
+    style: 'currency',
+    currency: activeCurrency,
+    minimumFractionDigits: wholeRupees ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
   if (cents < 0) return `-${s}`;
   return opts.sign && cents > 0 ? `+${s}` : s;
 }

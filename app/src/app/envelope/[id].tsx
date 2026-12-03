@@ -60,7 +60,10 @@ export default function EnvelopeDetail() {
               <View style={[styles.icon, { backgroundColor: t.amount > 0 ? colors.mintSoft : meta.soft }]}>
                 <T size={16}>{t.kind === 'stuff' ? '💰' : t.kind === 'refund' ? '↩️' : env.emoji}</T>
               </View>
-              <T weight="bold" style={{ flex: 1 }} numberOfLines={1}>{t.note || env.name}</T>
+              <T weight="bold" style={{ flex: 1 }} numberOfLines={1}>
+                {t.note || env.name}
+                {t.source === 'auto' ? <T size={12} color={colors.inkSoft}>  ⚡️ auto</T> : null}
+              </T>
               <T weight="black" color={t.amount > 0 ? '#3FA37E' : colors.ink}>{money(t.amount, { sign: true })}</T>
             </Pressable>
           ))}

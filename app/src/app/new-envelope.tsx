@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { Screen } from '../components/Screen';
 import { Button, Chip, Field, T } from '../components/ui';
-import { parseMoney } from '../format';
+import { currencySymbol, parseMoney } from '../format';
 import { useStore } from '../store';
 import { colors, EnvelopeKind, kindMeta } from '../theme';
 
@@ -34,7 +34,7 @@ export default function NewEnvelope() {
       }
     >
       <Field label="name" value={name} onChangeText={setName} placeholder="boba fund" autoFocus maxLength={24} />
-      <Field label="stuff this much each payday" value={budget} onChangeText={setBudget} placeholder="$50" keyboardType="decimal-pad" />
+      <Field label="stuff this much each payday" value={budget} onChangeText={setBudget} placeholder={`${currencySymbol()}500`} keyboardType="decimal-pad" />
       <T weight="bold" size={13} color={colors.inkSoft}>type</T>
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
         {(Object.keys(kindMeta) as EnvelopeKind[]).map((k) => (

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { Screen } from '../components/Screen';
 import { Button, Chip, Field, T } from '../components/ui';
-import { money, parseMoney } from '../format';
+import { currencySymbol, money, parseMoney } from '../format';
 import { useStore } from '../store';
 import { colors, font, kindMeta } from '../theme';
 
@@ -34,7 +34,7 @@ export default function Add() {
           autoFocus
           value={amount}
           onChangeText={setAmount}
-          placeholder="$0.00"
+          placeholder={`${currencySymbol()}0`}
           placeholderTextColor="#E7C9D3"
           keyboardType="decimal-pad"
           accessibilityLabel="amount"

@@ -6,11 +6,13 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useAutologSync } from '../autolog/useAutolog';
 import { StoreProvider, useStore } from '../store';
 import { colors } from '../theme';
 
 function Gate() {
   const { ready } = useStore();
+  useAutologSync();
   if (!ready) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
@@ -21,6 +23,9 @@ function Gate() {
       <Stack.Screen name="stuff" options={{ presentation: 'modal' }} />
       <Stack.Screen name="new-envelope" options={{ presentation: 'modal' }} />
       <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="autolog" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="inbox" options={{ presentation: 'modal' }} />
     </Stack>
   );
 }

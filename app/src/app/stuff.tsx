@@ -4,7 +4,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { Penny } from '../components/Penny';
 import { Screen } from '../components/Screen';
 import { Button, Card, T } from '../components/ui';
-import { money, parseMoney } from '../format';
+import { currencySymbol, money, parseMoney } from '../format';
 import { useStore } from '../store';
 import { colors, font, kindMeta } from '../theme';
 
@@ -44,7 +44,7 @@ export default function Stuff() {
               <T size={16}>{e.emoji}</T>
             </View>
             <T weight="bold" style={{ flex: 1 }} numberOfLines={1}>{e.name}</T>
-            <T weight="black" color={colors.inkSoft}>$</T>
+            <T weight="black" color={colors.inkSoft}>{currencySymbol()}</T>
             <TextInput
               value={amounts[e.id]}
               onChangeText={(v) => setAmounts((a) => ({ ...a, [e.id]: v }))}

@@ -4,6 +4,7 @@ import { EnvelopeTile } from '../components/EnvelopeTile';
 import { Penny } from '../components/Penny';
 import { Screen } from '../components/Screen';
 import { Button, Card, Progress, T, tap } from '../components/ui';
+import { spendingInsights } from '../autolog/insights';
 import { dayLabel, money } from '../format';
 import { useStore } from '../store';
 import { colors, EnvelopeKind, kindMeta } from '../theme';
@@ -22,20 +23,27 @@ export default function Home() {
   const overspent = envelopes.filter((e) => balanceOf(e.id) < 0);
   const mood = overspent.length ? 'worried' : stuffed > 0 && spent < stuffed * 0.5 ? 'stuffed' : 'happy';
 
+  const insights = spendingInsights(txns, envelopes);
+  const insight = insights.length ? insights[new Date().getDate() % insights.length] : null;
   const greeting = !lastStuffedAt
     ? "hi! i'm penny. let's stuff your envelopes 💰"
     : overspent.length
       ? `eep! ${overspent[0].name} went over. move some money?`
-      : 'cheeks full, budget happy ✨';
+      : (insight ?? 'cheeks full, budget happy ✨');
 
   return (
     <View style={{ flex: 1 }}>
       <Screen
         title="cheeky"
         right={
-          <Pressable accessibilityRole="button" accessibilityLabel="Cheeky Plus" onPress={() => router.push('/plus')} style={styles.plusPill}>
-            <T weight="black" size={13} color={colors.ink}>{store.plus ? '★ plus' : '✨ get plus'}</T>
-          </Pressable>
+          <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Cheeky Plus" onPress={() => router.push('/plus')} style={styles.plusPill}>
+              <T weight="black" size={13} color={colors.ink}>{store.plus ? '★ plus' : '✨ get plus'}</T>
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="settings" onPress={() => router.push('/settings')} style={styles.gear}>
+              <T size={18}>⚙️</T>
+            </Pressable>
+          </View>
         }
       >
         <View style={styles.penny}>
@@ -44,6 +52,16 @@ export default function Home() {
             <T weight="bold" size={14}>{greeting}</T>
           </View>
         </View>
+
+        {store.inbox.length > 0 && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/inbox')} style={styles.inboxBanner}>
+            <T size={20}>⚡️</T>
+            <T weight="bold" style={{ flex: 1 }}>
+              penny caught {store.inbox.length} payment{store.inbox.length === 1 ? '' : 's'}. sort them?
+            </T>
+            <T weight="black" color={colors.pinkDeep}>›</T>
+          </Pressable>
+        )}
 
         <Card style={{ gap: 10 }}>
           <T weight="black" size={26} color={colors.pinkDeep}>
@@ -107,6 +125,8 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 4,
     padding: 12,
   },
+  gear: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.pinkSoft, alignItems: 'center', justifyContent: 'center' },
+  inboxBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.lilacSoft, borderRadius: 18, padding: 14 },
   plusPill: { backgroundColor: colors.butter, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999 },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
